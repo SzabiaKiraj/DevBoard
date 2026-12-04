@@ -14,6 +14,12 @@ app.get('/api/health', (req, res) => {
     })
 });
 
+app.get('/api/projects', (req, res) => {
+    res.status(200).json(
+        []
+    )
+})
+
 app.listen(3000, () => {
     console.log('Server started on port 3000!');
     console.log('And is running at http://localhost:3000');
