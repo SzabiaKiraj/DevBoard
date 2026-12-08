@@ -85,13 +85,39 @@ router.delete('/api/projects/:id', (req, res) => {
 
 router.put('/api/projects/:id', (req, res) => {
     const { id } = req.params;
-    const projectID = Number(id)
+    const projectID = Number(id);
+
     if (Number.isNaN(projectID)) {
         return res.status(400).json({
             error: 'Project ID is invalid',
-        })
+        });
     }
+    const projectIndex = projects.findIndex(
+        (project) => project.id === projectID
+    );
+    if (projectIndex < 0) {
+        return res.status(404).json({
+            error: 'Project not found',
+        });
+    }
+    const { name, description, status } = req.body;
+    if (!name || !description || !status) {
+        return res.status(400).json({
+            error: 'Name, description and status are required',
+        });
+    }
+    const updatedProject = {
+        id: projectID,
+        name,
+        description,
+        status,
+    };
+    projects[projectIndex] = updatedProject;
 
-})
+
+    res.status(200).json(updatedProject);
+});
+
+
 
 module.exports = router;
