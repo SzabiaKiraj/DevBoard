@@ -1,0 +1,51 @@
+
+### HEALTH CHECK
+GET http://localhost:3000/api/health
+
+###
+
+### GET ALL PROJECTS
+GET http://localhost:3000/api/projects
+
+###
+
+### CREATE PROJECT
+POST http://localhost:3000/api/projects
+Content-Type: application/json
+
+{
+  "name": "DevBoard",
+  "description": "Project management application"
+}
+
+###
+
+### GET PROJECT BY ID
+GET http://localhost:3000/api/projects/1
+
+###
+
+### UPDATE PROJECT
+PUT http://localhost:3000/api/projects/1
+Content-Type: application/json
+
+{
+  "name": "DevBoard Updated",
+  "description": "Updated project description",
+  "status": "completed"
+}
+
+###
+
+### DELETE PROJECT
+DELETE http://localhost:3000/api/projects/1
+
+###
+
+### TEST INVALID ID
+GET http://localhost:3000/api/projects/abc
+
+###
+
+### TEST NON-EXISTENT PROJECT
+GET http://localhost:3000/api/projects/999

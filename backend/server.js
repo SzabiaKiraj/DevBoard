@@ -1,24 +1,11 @@
 const express = require('express');
 const app = express();
 const healthRoutes = require('./routes/health');
-
+const projectRoutes = require('./routes/projects');
 
 app.use(express.json());
 app.use('/api/health', healthRoutes);
-
-
-app.get('/api/health', (req, res) => {
-    res.status(200).json({
-        status: "ok",
-        message: "DevBoard API is running"
-    })
-});
-
-app.get('/api/projects', (req, res) => {
-    res.status(200).json(
-        []
-    )
-})
+app.use('/api/projects', projectRoutes);
 
 app.listen(3000, () => {
     console.log('Server started on port 3000!');

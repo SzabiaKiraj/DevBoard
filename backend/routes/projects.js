@@ -5,20 +5,19 @@ const projects = [];
 let nextProjectId = 1;
 
 // GET all projects
-router.get('/api/projects', (req, res) => {
+router.get('/', (req, res) => {
     res.json(projects);
 });
 
 // POST create a project
-router.post('/api/projects', (req, res) => {
+router.post('/', (req, res) => {
     const { name, description } = req.body;
 
-    if (!name || !description) {
+    if (!name.trim().toString() || !description) {
         return res.status(400).json({
             error: 'Name and description are required',
         });
     }
-
     const project = {
         id: nextProjectId++,
         name,
@@ -32,7 +31,7 @@ router.post('/api/projects', (req, res) => {
 });
 
 
-router.get('/api/projects/:id', (req, res) => {
+router.get('/:id', (req, res) => {
     const { id } = req.params;
     const projectID = Number(id)
 
@@ -56,7 +55,7 @@ router.get('/api/projects/:id', (req, res) => {
 
 
 
-router.delete('/api/projects/:id', (req, res) => {
+router.delete('/:id', (req, res) => {
     const { id } = req.params;
     const projectID = Number(id)
 
@@ -83,7 +82,7 @@ router.delete('/api/projects/:id', (req, res) => {
 
 })
 
-router.put('/api/projects/:id', (req, res) => {
+router.put('/:id', (req, res) => {
     const { id } = req.params;
     const projectID = Number(id);
 
