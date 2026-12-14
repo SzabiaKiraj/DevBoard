@@ -52,8 +52,8 @@ DevBoard/
 - [x] Express server configuration
 - [x] Health check endpoint
 - [x] Initial Projects API route
-- [ ] Project creation endpoint
-- [ ] Complete Projects CRUD API
+- [x] Project creation endpoint
+- [x] Complete Projects CRUD API
 - [ ] Database integration
 - [ ] Frontend development
 - [ ] Python service integration
