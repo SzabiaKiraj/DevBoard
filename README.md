@@ -4,107 +4,122 @@
 
 DevBoard is a development-focused platform designed to help developers and teams organize projects, manage development workflows, and monitor project activity from a single dashboard.
 
-The goal is to create a unified workspace that combines project management, backend services, data analytics, and development insights.
+The long-term goal is to create a unified workspace combining project management, backend services, data analytics, and development insights.
 
 ## Features
 
-Planned features include:
+### Project Management
+- Create and manage development projects.
+- Retrieve individual projects or the complete project list.
+- Update project information and status.
+- Delete projects.
+- Validate project data.
 
-- **Project Management** – Create, view, update, and manage development projects.
-- **Dashboard** – Monitor projects and access important information from one place.
-- **API Management** – Manage and interact with project-related APIs.
-- **Data Analytics** – Analyze project data and generate useful insights.
-- **Team Collaboration** – Support collaborative development workflows.
+### Backend API
+- RESTful API built with Node.js and Express.
+- Dedicated route handling.
+- JSON request and response handling.
+- HTTP status codes and error responses.
+
+### Planned Features
+- Interactive project dashboard.
+- User authentication and authorization.
+- Task management.
+- Project analytics and statistics.
+- Python-based data processing.
+- Team collaboration.
 
 ## Tech Stack
 
-| Component         | Technology          |
-| ----------------- | ------------------- |
-| Backend           | Node.js, Express.js |
-| Frontend          | React               |
-| Database          | SQLite              |
-| Data Processing   | Python              |
-| API Communication | REST API            |
+| Component | Technology |
+|---|---|
+| Backend | Node.js |
+| Backend Framework | Express.js |
+| Database | SQLite |
+| Database Driver | better-sqlite3 |
+| Frontend | React (planned) |
+| Data Processing | Python, NumPy, Pandas |
+| Communication | REST API, JSON |
 
-*The technology stack may evolve during development.*
+The technology stack may evolve as the project develops.
 
-## Project Structure
+## API Endpoints
 
-```text
-DevBoard/
-├── backend/
-│   ├── routes/
-│   └── ...
-├── frontend/
-│   └── ...
-├── python-service/
-│   └── ...
-└── README.md
-```
+The backend currently implements the following project endpoints locally:
 
-*The project structure is subject to change as development progresses.*
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check API availability |
+| GET | `/api/projects` | Retrieve all projects |
+| GET | `/api/projects/:id` | Retrieve a project |
+| POST | `/api/projects` | Create a project |
+| PUT | `/api/projects/:id` | Update a project |
+| DELETE | `/api/projects/:id` | Delete a project |
+
+### Project Data Model
+
+Each project contains:
+
+| Field | Type | Description |
+|---|---|---|
+| id | Integer | Unique project identifier |
+| name | String | Project name |
+| description | String | Project description |
+| status | String | Current project status |
+
+Supported project statuses:
+
+- `planned`
+- `in_progress`
+- `completed`
+
+New projects default to `in_progress`.
 
 ## Development Status
 
-\<details> \<summary>Current progress\</summary>
+DevBoard is currently under active development.
 
-- [x] Initial backend setup
+### Completed Locally
+- [x] Initial Node.js setup
 - [x] Express server configuration
 - [x] Health check endpoint
-- [x] Initial Projects API route
-- [x] Project creation endpoint
-- [x] Complete Projects CRUD API
-- [ ] Database integration
-- [ ] Frontend development
-- [ ] Python service integration
+- [x] Projects API
+- [x] Project creation
+- [x] Project retrieval
+- [x] Project updating
+- [x] Project deletion
+- [x] Basic request validation
+- [x] Initial SQLite connection
+- [x] Projects database table creation
+
+### In Progress
+- [ ] Migrate project CRUD operations to SQLite
+- [ ] Complete database integration
+- [ ] Improve error handling
+- [ ] Add automated API tests
+
+### Planned
+- [ ] User authentication
+- [ ] Task management
+- [ ] React frontend
 - [ ] Dashboard implementation
+- [ ] Python data processing service
+- [ ] Project analytics
+- [ ] Team collaboration
 
-\</details>
-
-DevBoard is currently under active development. Features and architecture are being implemented incrementally.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone <repository-url>
-cd DevBoard
-```
-
-Install backend dependencies:
-
-```bash
-cd backend
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-*The startup command may change depending on the backend configuration.*
+*Note: The locally completed backend features will become available in this repository as their source files are committed and pushed.*
 
 ## Project Goals
 
 The main objectives of DevBoard are:
 
-1. Build a scalable and maintainable application architecture.
-2. Develop a robust REST API.
-3. Integrate database management and data processing.
+1. Build a maintainable and scalable application architecture.
+2. Develop a reliable REST API.
+3. Implement persistent database storage.
 4. Create an intuitive project management dashboard.
-5. Explore the integration of Python-based analytics and machine learning.
+5. Integrate Python-based data processing and analytics.
+6. Build a platform that supports collaborative development workflows.
 
 ## License
 
-This project is currently under development. Licensing information will be added later.
+No license has been selected yet.
