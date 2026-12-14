@@ -2,8 +2,7 @@
 const express = require('express');
 const router = express.Router();
 
-const projects = [];
-let nextProjectId = 1;
+const db = require('../database/database');
 
 const allowedStatuses = [
     'planned',
@@ -19,10 +18,10 @@ function validateProjectData(name, description, status) {
     const cleanName = name.trim();
     const cleanDescription = description.trim();
 
-    return cleanName && cleanDescription && cleanName.length <= 100 && cleanDescription.length <= 1000 && allowedStatuses.includes(status);
+    return Boolean(cleanName && cleanDescription && cleanName.length <= 100 && cleanDescription.length <= 1000 && allowedStatuses.includes(status));
 }
 
-function findProjectIndex(id, res) {
+function findProject(id, res) {
     const projectID = Number(id);
 
     if (!Number.isInteger(projectID) || projectID <= 0) {
@@ -30,25 +29,25 @@ function findProjectIndex(id, res) {
             error: 'Project ID is invalid'
         });
 
-        return -1;
+        return null;
     }
 
-    const projectIndex = projects.findIndex(
-        (project) => project.id === projectID
-    );
+    const project = db.prepare('SELECT * FROM projects WHERE id = ?').get(projectID);
 
-    if (projectIndex === -1) {
+    if (!project) {
         res.status(404).json({
             error: 'Project not found'
         });
 
-        return -1;
+        return null;
     }
 
-    return projectIndex;
+    return project;
 }
 
 router.get('/', (req, res) => {
+    const projects = db.prepare('SELECT * FROM projects').all();
+
     res.json(
         projects
     );
@@ -66,14 +65,13 @@ router.post('/', (req, res) => {
     name = name.trim();
     description = description.trim();
 
-    const project = {
-        id: nextProjectId++,
+    const result = db.prepare('INSERT INTO projects (name, description, status) VALUES (?, ?, ?)').run(
         name,
         description,
-        status: 'in_progress'
-    };
+        'in_progress'
+    );
 
-    projects.push(project);
+    const project = db.prepare('SELECT * FROM projects WHERE id = ?').get(result.lastInsertRowid);
 
     res.status(201).json(
         project
@@ -81,25 +79,25 @@ router.post('/', (req, res) => {
 });
 
 router.get('/:id', (req, res) => {
-    const projectIndex = findProjectIndex(req.params.id, res);
+    const project = findProject(req.params.id, res);
 
-    if (projectIndex === -1) {
+    if (!project) {
         return;
     }
 
     res.json(
-        projects[projectIndex]
+        project
     );
 });
 
 router.delete('/:id', (req, res) => {
-    const projectIndex = findProjectIndex(req.params.id, res);
+    const project = findProject(req.params.id, res);
 
-    if (projectIndex === -1) {
+    if (!project) {
         return;
     }
 
-    projects.splice(projectIndex, 1);
+    db.prepare('DELETE FROM projects WHERE id = ?').run(project.id);
 
     res.status(200).json({
         message: 'Project deleted successfully'
@@ -107,9 +105,9 @@ router.delete('/:id', (req, res) => {
 });
 
 router.put('/:id', (req, res) => {
-    const projectIndex = findProjectIndex(req.params.id, res);
+    const project = findProject(req.params.id, res);
 
-    if (projectIndex === -1) {
+    if (!project) {
         return;
     }
 
@@ -124,14 +122,14 @@ router.put('/:id', (req, res) => {
     name = name.trim();
     description = description.trim();
 
-    const updatedProject = {
-        id: projects[projectIndex].id,
+    db.prepare('UPDATE projects SET name = ?, description = ?, status = ? WHERE id = ?').run(
         name,
         description,
-        status
-    };
+        status,
+        project.id
+    );
 
-    projects[projectIndex] = updatedProject;
+    const updatedProject = db.prepare('SELECT * FROM projects WHERE id = ?').get(project.id);
 
     res.status(200).json(
         updatedProject
